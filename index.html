@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Roblox News Hub - Latest Updates & Events</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <a href="index.html"><span class="logo-icon">◆</span> RobloxHub</a>
+            </div>
+            <div class="nav-menu">
+                <a href="index.html" class="nav-link active">Home</a>
+                <a href="news.html" class="nav-link">News</a>
+                <a href="codes.html" class="nav-link">Codes</a>
+                <a href="popular-games.html" class="nav-link">Popular Games</a>
+                <a href="contact.html" class="nav-link">Contact</a>
+                <a href="admin.html" class="nav-link admin-link">Post News</a>
+            </div>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Welcome to Roblox News Hub</h1>
+            <p>Stay updated with the latest Roblox news, events, and exclusive promo codes</p>
+            <button class="cta-button" onclick="document.querySelector('.latest-news').scrollIntoView({behavior: 'smooth'})">
+                Explore News
+            </button>
+        </div>
+    </section>
+
+    <!-- Latest News Section -->
+    <section class="latest-news" id="latest-news">
+        <div class="container">
+            <h2>Latest Roblox News</h2>
+            <div class="news-grid" id="newsGrid">
+                <!-- News cards will be populated by JavaScript -->
+            </div>
+            <div class="view-all">
+                <a href="news.html" class="btn-primary">View All News</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Following Feed Section (only for logged-in users) -->
+    <section class="following-feed" id="followingFeedSection" style="display: none;">
+        <div class="container">
+            <h2>Following Feed</h2>
+            <p>Latest posts from users you follow</p>
+            <div class="news-grid" id="followingFeed">
+                <!-- Following feed will be populated by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Promo Codes Section -->
+    <section class="promo-codes">
+        <div class="container">
+            <h2>Active Promo Codes</h2>
+            <div class="codes-grid" id="codesGrid">
+                <!-- Promo codes will be populated by JavaScript -->
+            </div>
+            <div class="view-all">
+                <a href="codes.html" class="btn-primary">View All Codes</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Popular Games Section -->
+    <section class="popular-games">
+        <div class="container">
+            <h2>Popular Games</h2>
+            <div class="games-grid" id="gamesGrid">
+                <!-- Popular games will be populated by JavaScript -->
+            </div>
+            <div class="view-all">
+                <a href="popular-games.html" class="btn-primary">Explore More Games</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trending Items Section -->
+    <section class="trending-items">
+        <div class="container">
+            <h2>Trending Catalog Items</h2>
+            <div class="items-carousel" id="itemsCarousel">
+                <!-- Trending items will be populated by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>About RobloxHub</h3>
+                    <p>Your ultimate source for Roblox news, updates, and community information.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="news.html">News</a></li>
+                        <li><a href="codes.html">Promo Codes</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Connect</h3>
+                    <ul>
+                        <li><a href="#">Twitter</a></li>
+                        <li><a href="#">Discord</a></li>
+                        <li><a href="#">YouTube</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 RobloxHub. All rights reserved. Not affiliated with Roblox Corporation.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/auth.js"></script>
+</body>
+</html>

@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Post News - RobloxHub | Share Updates</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <a href="index.html"><span class="logo-icon">◆</span> RobloxHub</a>
+            </div>
+            <div class="nav-menu">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="news.html" class="nav-link">News</a>
+                <a href="codes.html" class="nav-link">Codes</a>
+                <a href="popular-games.html" class="nav-link">Popular Games</a>
+                <a href="contact.html" class="nav-link">Contact</a>
+                <a href="admin.html" class="nav-link admin-link active">Post News</a>
+            </div>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Admin Panel -->
+    <section class="admin-section">
+        <div class="container">
+            <div class="admin-header">
+                <div>
+                    <h1>Post News</h1>
+                    <p class="admin-subtitle">Share the latest Roblox updates and news with the community</p>
+                </div>
+                <div style="display: flex; gap: 1rem; align-items: center;">
+                    <a href="moderation.html" class="btn-moderation">🛡️ Moderation Tools</a>
+                    <div class="admin-user-info">
+                        <div class="admin-user-pic-wrapper">
+                            <div id="userProfilePic" class="admin-user-profile-pic">👤</div>
+                            <span id="userWelcome" class="user-greeting">Welcome, Admin!</span>
+                        </div>
+                        <button class="btn-logout-admin" onclick="logoutUser()">🚪 Logout</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tabs -->
+            <div class="admin-tabs">
+                <button class="tab-btn active" data-tab="news-tab">News Posts</button>
+                <button class="tab-btn" data-tab="codes-tab">Promo Codes</button>
+                <button class="tab-btn" data-tab="games-tab">Popular Games</button>
+                <button class="tab-btn" data-tab="items-tab">Trending Items</button>
+            </div>
+
+            <!-- News Tab -->
+            <div class="tab-content active" id="news-tab">
+                <div class="admin-form">
+                    <h2>Add New News Post</h2>
+                    <form id="newsForm">
+                        <div class="form-group">
+                            <label for="newsTitle">Title</label>
+                            <input type="text" id="newsTitle" name="title" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="newsDescription">Description</label>
+                            <textarea id="newsDescription" name="description" rows="4" required></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="newsContent">Full Content</label>
+                            <textarea id="newsContent" name="content" rows="6" required></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="newsImage">Image URL</label>
+                            <input type="url" id="newsImage" name="image" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="newsCategory">Category</label>
+                            <select id="newsCategory" name="category" required>
+                                <option value="Update">Update</option>
+                                <option value="Event">Event</option>
+                                <option value="Announcement">Announcement</option>
+                                <option value="Maintenance">Maintenance</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn-primary">Add News Post</button>
+                    </form>
+                </div>
+
+                <div class="admin-list">
+                    <h2>Current News Posts</h2>
+                    <div id="newsList" class="admin-items-list">
+                        <!-- News items will be displayed here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Codes Tab -->
+            <div class="tab-content" id="codes-tab">
+                <div class="admin-form">
+                    <h2>Add New Promo Code</h2>
+                    <form id="codesForm">
+                        <div class="form-group">
+                            <label for="codeValue">Promo Code</label>
+                            <input type="text" id="codeValue" name="code" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="codeReward">Reward</label>
+                            <input type="text" id="codeReward" name="reward" placeholder="e.g., 50 Robux" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="codeExpiry">Expiry Date</label>
+                            <input type="date" id="codeExpiry" name="expiry" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="codeDescription">Description</label>
+                            <textarea id="codeDescription" name="description" rows="3" required></textarea>
+                        </div>
+                        <button type="submit" class="btn-primary">Add Promo Code</button>
+                    </form>
+                </div>
+
+                <div class="admin-list">
+                    <h2>Current Promo Codes</h2>
+                    <div id="codesList" class="admin-items-list">
+                        <!-- Codes will be displayed here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Games Tab -->
+            <div class="tab-content" id="games-tab">
+                <div class="admin-form">
+                    <h2>Add Popular Game</h2>
+                    <form id="gamesForm">
+                        <div class="form-group">
+                            <label for="gameName">Game Name</label>
+                            <input type="text" id="gameName" name="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="gameDescription">Description</label>
+                            <textarea id="gameDescription" name="description" rows="3" required></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="gameImage">Image URL</label>
+                            <input type="url" id="gameImage" name="image" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="gameGenre">Genre</label>
+                            <input type="text" id="gameGenre" name="genre" placeholder="e.g., Adventure, RPG" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="gameRating">Rating</label>
+                            <input type="number" id="gameRating" name="rating" min="0" max="5" step="0.1" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="gameLink">Game Link</label>
+                            <input type="url" id="gameLink" name="link" required>
+                        </div>
+                        <button type="submit" class="btn-primary">Add Game</button>
+                    </form>
+                </div>
+
+                <div class="admin-list">
+                    <h2>Popular Games</h2>
+                    <div id="gamesList" class="admin-items-list">
+                        <!-- Games will be displayed here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Items Tab -->
+            <div class="tab-content" id="items-tab">
+                <div class="admin-form">
+                    <h2>Add Trending Item</h2>
+                    <form id="itemsForm">
+                        <div class="form-group">
+                            <label for="itemName">Item Name</label>
+                            <input type="text" id="itemName" name="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="itemCategory">Category</label>
+                            <input type="text" id="itemCategory" name="category" placeholder="e.g., Avatar, Accessory" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="itemPrice">Price (Robux)</label>
+                            <input type="number" id="itemPrice" name="price" min="0" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="itemImage">Image URL</label>
+                            <input type="url" id="itemImage" name="image" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="itemDescription">Description</label>
+                            <textarea id="itemDescription" name="description" rows="3" required></textarea>
+                        </div>
+                        <button type="submit" class="btn-primary">Add Trending Item</button>
+                    </form>
+                </div>
+
+                <div class="admin-list">
+                    <h2>Trending Items</h2>
+                    <div id="itemsList" class="admin-items-list">
+                        <!-- Items will be displayed here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>About RobloxHub</h3>
+                    <p>Your ultimate source for Roblox news, updates, and community information.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="news.html">News</a></li>
+                        <li><a href="codes.html">Promo Codes</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Connect</h3>
+                    <ul>
+                        <li><a href="#">Twitter</a></li>
+                        <li><a href="#">Discord</a></li>
+                        <li><a href="#">YouTube</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 RobloxHub. All rights reserved. Not affiliated with Roblox Corporation.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/auth.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Profile - RobloxHub</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/profile.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <a href="index.html"><span class="logo-icon">◆</span> RobloxHub</a>
+            </div>
+            <div class="nav-menu">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="news.html" class="nav-link">News</a>
+                <a href="codes.html" class="nav-link">Codes</a>
+                <a href="popular-games.html" class="nav-link">Popular Games</a>
+                <a href="contact.html" class="nav-link">Contact</a>
+                <div class="nav-search-container">
+                    <input type="text" id="userSearch" class="nav-search" placeholder="Search users...">
+                    <div id="searchResults" class="search-results-dropdown"></div>
+                </div>
+                <a href="admin.html" class="admin-link">👤 Admin Panel</a>
+            </div>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <main class="profile-page">
+        <!-- Profile Header -->
+        <div class="profile-header">
+            <div class="profile-banner"></div>
+            <div class="profile-container">
+                <div class="profile-info-wrapper">
+                    <div class="profile-picture" id="profilePicture"></div>
+                    <div class="profile-details">
+                        <h1 id="profileUsername" class="profile-username">User Profile</h1>
+                        <p id="profileEmail" class="profile-email"></p>
+                        <p id="joinDate" class="profile-join-date"></p>
+                        <div class="profile-stats">
+                            <div class="stat-item">
+                                <span class="stat-number" id="followersCount">0</span>
+                                <span class="stat-label">Followers</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-number" id="followingCount">0</span>
+                                <span class="stat-label">Following</span>
+                            </div>
+                        </div>
+                        <div class="profile-actions">
+                            <button id="followBtn" class="btn-follow" style="display: none;">
+                                Follow
+                            </button>
+                            <button id="messageBtn" class="btn-send-message" style="display: none;">
+                                💬 Send Message
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Profile Content -->
+        <div class="profile-content">
+            <div class="profile-main">
+                <!-- Posts Section -->
+                <section class="profile-section">
+                    <div class="section-header">
+                        <h2>📰 Posts</h2>
+                        <span id="postsCount" class="section-count">0</span>
+                    </div>
+                    <div id="userPosts" class="user-posts-grid">
+                        <div class="no-posts">This user hasn't posted any news yet.</div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Sidebar -->
+            <aside class="profile-sidebar">
+                <div class="sidebar-card">
+                    <h3>About User</h3>
+                    <div class="about-stats">
+                        <div class="stat-item">
+                            <span class="stat-label">Member Since</span>
+                            <span id="memberSince" class="stat-value">-</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Posts</span>
+                            <span id="totalPosts" class="stat-value">0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="sidebar-card">
+                    <h3>User Status</h3>
+                    <div class="status-indicator">
+                        <div class="status-dot active"></div>
+                        <span>Active</span>
+                    </div>
+                </div>
+            </aside>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <p>&copy; 2026 RobloxHub. All rights reserved.</p>
+            <div class="footer-links">
+                <a href="contact.html">Contact</a>
+                <a href="#privacy">Privacy Policy</a>
+                <a href="#terms">Terms of Service</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/auth.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/profile.js"></script>
+</body>
+</html>

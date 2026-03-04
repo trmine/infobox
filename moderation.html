@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Moderation Tools - RobloxHub Admin</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <a href="index.html"><span class="logo-icon">◆</span> RobloxHub</a>
+            </div>
+            <div class="nav-menu">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="news.html" class="nav-link">News</a>
+                <a href="codes.html" class="nav-link">Codes</a>
+                <a href="popular-games.html" class="nav-link">Popular Games</a>
+                <a href="contact.html" class="nav-link">Contact</a>
+                <a href="admin.html" class="admin-link">👤 Admin Panel</a>
+            </div>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Moderation Panel -->
+    <section class="admin-section">
+        <div class="container">
+            <div class="admin-header">
+                <div>
+                    <h1>Moderation Tools</h1>
+                    <p class="admin-subtitle">Manage users, messages, and reported content</p>
+                </div>
+                <div>
+                    <a href="admin.html" class="btn-back">← Back to Admin Panel</a>
+                </div>
+            </div>
+
+            <!-- Moderation Tabs -->
+            <div class="admin-tabs">
+                <button class="tab-btn active" data-tab="users-tab">Users</button>
+                <button class="tab-btn" data-tab="messages-tab">Messages</button>
+                <button class="tab-btn" data-tab="activity-tab">Activity Log</button>
+            </div>
+
+            <!-- Users Management Tab -->
+            <div id="users-tab" class="tab-content active">
+                <div class="admin-form">
+                    <h2>User Management</h2>
+                    <div class="moderation-filters">
+                        <input 
+                            type="text" 
+                            id="userSearchInput" 
+                            class="mod-search-input" 
+                            placeholder="Search users by username..."
+                        >
+                        <select id="userStatusFilter" class="mod-filter-select">
+                            <option value="">All Status</option>
+                            <option value="online">Online</option>
+                            <option value="offline">Offline</option>
+                        </select>
+                    </div>
+                    <div id="usersList" class="moderation-list"></div>
+                </div>
+            </div>
+
+            <!-- Messages Moderation Tab -->
+            <div id="messages-tab" class="tab-content">
+                <div class="admin-form">
+                    <h2>Message Moderation</h2>
+                    <div class="moderation-filters">
+                        <input 
+                            type="text" 
+                            id="messageSearchInput" 
+                            class="mod-search-input" 
+                            placeholder="Search messages by content..."
+                        >
+                        <button class="btn-filter" onclick="filterFlaggedMessages()">Show Flagged Only</button>
+                    </div>
+                    <div id="messagesList" class="moderation-list"></div>
+                </div>
+            </div>
+
+            <!-- Activity Log Tab -->
+            <div id="activity-tab" class="tab-content">
+                <div class="admin-form">
+                    <h2>Activity Log</h2>
+                    <div class="moderation-filters">
+                        <select id="activityTypeFilter" class="mod-filter-select">
+                            <option value="">All Activity</option>
+                            <option value="login">Login</option>
+                            <option value="logout">Logout</option>
+                            <option value="message">Message Sent</option>
+                            <option value="post">Post Created</option>
+                        </select>
+                    </div>
+                    <div id="activityList" class="activity-log"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <p>&copy; 2026 RobloxHub. All rights reserved.</p>
+            <div class="footer-links">
+                <a href="contact.html">Contact</a>
+                <a href="#privacy">Privacy Policy</a>
+                <a href="#terms">Terms of Service</a>
+            </div>
+        </div>
+    </footer>
+
+    <style>
+        .btn-back {
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-light));
+            color: white;
+            padding: 0.7rem 1.5rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: var(--transition);
+            display: inline-block;
+        }
+
+        .btn-back:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(204, 0, 0, 0.4);
+        }
+
+        .moderation-filters {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .mod-search-input {
+            flex: 1;
+            min-width: 250px;
+            padding: 0.75rem 1rem;
+            background: color-mix(in srgb, var(--bg-glass) 70%, transparent);
+            border: 1px solid var(--border-light);
+            border-radius: 8px;
+            color: var(--text-light);
+            font-size: 0.95rem;
+            transition: var(--transition);
+        }
+
+        .mod-search-input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 12px rgba(204, 0, 0, 0.25);
+        }
+
+        .mod-filter-select {
+            padding: 0.75rem 1rem;
+            background: color-mix(in srgb, var(--bg-glass) 70%, transparent);
+            border: 1px solid var(--border-light);
+            border-radius: 8px;
+            color: var(--text-light);
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .mod-filter-select:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+
+        .btn-filter {
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-light));
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 700;
+            transition: var(--transition);
+        }
+
+        .btn-filter:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(204, 0, 0, 0.3);
+        }
+
+        .moderation-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .moderation-item {
+            background: color-mix(in srgb, var(--primary-color) 5%, transparent);
+            border: 1px solid var(--border-light);
+            border-radius: 10px;
+            padding: 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: var(--transition);
+        }
+
+        .moderation-item:hover {
+            background: color-mix(in srgb, var(--primary-color) 15%, transparent);
+            border-color: var(--primary-color);
+        }
+
+        .moderation-item-info h3 {
+            color: var(--text-light);
+            margin-bottom: 0.5rem;
+        }
+
+        .moderation-item-info p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .moderation-actions {
+            display: flex;
+            gap: 0.75rem;
+        }
+
+        .btn-approve, .btn-ban, .btn-delete, .btn-warn {
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 0.85rem;
+            transition: var(--transition);
+        }
+
+        .btn-approve {
+            background: #4ade80;
+            color: white;
+        }
+
+        .btn-warn {
+            background: #fbbf24;
+            color: white;
+        }
+
+        .btn-ban {
+            background: #ef4444;
+            color: white;
+        }
+
+        .btn-delete {
+            background: #f87171;
+            color: white;
+        }
+
+        .activity-log {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .activity-item {
+            padding: 1rem;
+            background: color-mix(in srgb, var(--secondary-color) 50%, transparent);
+            border-left: 4px solid var(--primary-color);
+            border-radius: 6px;
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        .activity-time {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        .online-status-badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+
+        .online-status-badge.online {
+            background: #4ade80;
+            color: white;
+        }
+
+        .online-status-badge.offline {
+            background: #9ca3af;
+            color: white;
+        }
+
+        .flagged {
+            border-left-color: #ff3333;
+        }
+    </style>
+
+    <script src="js/auth.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/moderation.js"></script>
+</body>
+</html>

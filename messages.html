@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Messages - RobloxHub</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/messages.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <a href="index.html"><span class="logo-icon">◆</span> RobloxHub</a>
+            </div>
+            <div class="nav-menu">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="news.html" class="nav-link">News</a>
+                <a href="codes.html" class="nav-link">Codes</a>
+                <a href="popular-games.html" class="nav-link">Popular Games</a>
+                <a href="contact.html" class="nav-link">Contact</a>
+                <a href="admin.html" class="admin-link">👤 Admin Panel</a>
+            </div>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <main class="messages-page">
+        <div class="messages-container">
+            <!-- Conversations List Sidebar -->
+            <aside class="conversations-sidebar">
+                <div class="sidebar-header">
+                    <h2>Messages</h2>
+                    <button id="newConversationBtn" class="btn-new-conversation">➕ New</button>
+                </div>
+                
+                <div class="search-conversations">
+                    <input 
+                        type="text" 
+                        id="conversationSearch" 
+                        placeholder="Search conversations..." 
+                        class="conversation-search-input"
+                    >
+                </div>
+
+                <ul id="conversationsList" class="conversations-list">
+                    <li class="empty-state">
+                        <div>📨 No conversations yet</div>
+                        <p>Start a new conversation to get messaging!</p>
+                    </li>
+                </ul>
+            </aside>
+
+            <!-- Chat Area -->
+            <div class="chat-area">
+                <div id="noChatSelected" class="no-chat-selected">
+                    <div class="empty-chat-icon">💬</div>
+                    <h2>No conversation selected</h2>
+                    <p>Choose a conversation from the list or start a new one</p>
+                </div>
+
+                <div id="chatWindow" class="chat-window" style="display: none;">
+                    <!-- Chat Header -->
+                    <div class="chat-header">
+                        <div class="chat-header-info">
+                            <div 
+                                id="chatUserAvatar" 
+                                class="chat-user-avatar"
+                            >👤</div>
+                            <div class="chat-header-text">
+                                <h3 id="chatUsername" class="chat-username">Username</h3>
+                                <span id="chatStatus" class="chat-status">active</span>
+                            </div>
+                        </div>
+                        <button id="closeChat" class="btn-close-chat">✕</button>
+                    </div>
+
+                    <!-- Messages Area -->
+                    <div id="messagesArea" class="messages-area"></div>
+
+                    <!-- Message Input -->
+                    <div class="message-input-wrapper">
+                        <form id="messageForm" class="message-form" onsubmit="sendMessage(event)">
+                            <input 
+                                type="text" 
+                                id="messageInput" 
+                                class="message-input" 
+                                placeholder="Type a message..."
+                                autocomplete="off"
+                            >
+                            <button type="submit" class="btn-send-msg">
+                                📤 Send
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- New Conversation Modal -->
+    <div id="newConversationModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Start New Conversation</h2>
+                <button class="modal-close" onclick="closeNewConversationModal()">✕</button>
+            </div>
+            <div class="modal-body">
+                <div class="search-users-container">
+                    <input 
+                        type="text" 
+                        id="userSearchInput" 
+                        class="user-search-input" 
+                        placeholder="Search users..."
+                        autocomplete="off"
+                    >
+                    <div id="userSearchResults" class="user-search-results"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <p>&copy; 2026 RobloxHub. All rights reserved.</p>
+            <div class="footer-links">
+                <a href="contact.html">Contact</a>
+                <a href="#privacy">Privacy Policy</a>
+                <a href="#terms">Terms of Service</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/auth.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/messages.js"></script>
+</body>
+</html>
